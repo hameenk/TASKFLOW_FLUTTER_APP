@@ -37,7 +37,8 @@ class _SplashPageState extends State<SplashPage> {
     await context.read<CurrentUserCubit>().reloadFromStorage();
 
     final int elapsed = stopwatch.elapsedMilliseconds;
-    final int remaining = AppConstants.splashMinDuration.inMilliseconds - elapsed;
+    final int remaining =
+        AppConstants.splashMinDuration.inMilliseconds - elapsed;
     if (remaining > 0) {
       await Future<void>.delayed(Duration(milliseconds: remaining));
     }
@@ -52,7 +53,9 @@ class _SplashPageState extends State<SplashPage> {
     final bool isDark = brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? AppColors.darkBackground : AppColors.lightBackground,
+      backgroundColor: isDark
+          ? AppColors.darkBackground
+          : AppColors.lightBackground,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -71,7 +74,12 @@ class _SplashPageState extends State<SplashPage> {
                   ),
                 ],
               ),
-              child: const Icon(Icons.checklist_rtl_rounded, color: Colors.white, size: 48),
+              clipBehavior: Clip.antiAlias,
+              child: Image.asset(
+                'assets/images/taskflow_logo.png',
+                fit: BoxFit.cover,
+                semanticLabel: '${AppConstants.appName} logo',
+              ),
             ),
             const SizedBox(height: 24),
             Text(
@@ -96,7 +104,9 @@ class _SplashPageState extends State<SplashPage> {
               height: 28,
               child: CircularProgressIndicator(
                 strokeWidth: 3,
-                valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                valueColor: const AlwaysStoppedAnimation<Color>(
+                  AppColors.primary,
+                ),
                 backgroundColor: AppColors.primary.withValues(alpha: 0.15),
               ),
             ),

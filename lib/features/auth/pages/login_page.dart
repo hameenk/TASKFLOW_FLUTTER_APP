@@ -16,7 +16,8 @@ class LoginPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<LoginBloc>(
       create: (BuildContext context) =>
-          LoginBloc(context.read<StaffRepository>())..add(const LoginStaffRequested()),
+          LoginBloc(context.read<StaffRepository>())
+            ..add(const LoginStaffRequested()),
       child: const _LoginView(),
     );
   }
@@ -54,24 +55,33 @@ class _LoginView extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Icon(Icons.checklist_rtl_rounded, size: 64, color: cs.primary),
+                Center(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: Image.asset(
+                      'assets/images/taskflow_logo.png',
+                      width: 72,
+                      height: 72,
+                      fit: BoxFit.cover,
+                      semanticLabel: '${AppConstants.appName} logo',
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 24),
                 Text(
                   'Welcome to ${AppConstants.appName}',
                   textAlign: TextAlign.center,
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineSmall
-                      ?.copyWith(fontWeight: FontWeight.w700),
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   'Select your profile to continue.',
                   textAlign: TextAlign.center,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyMedium
-                      ?.copyWith(color: cs.onSurfaceVariant),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
                 ),
                 const SizedBox(height: 32),
                 BlocBuilder<LoginBloc, LoginState>(
@@ -97,30 +107,42 @@ class _LoginView extends StatelessWidget {
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           itemCount: state.staffList.length,
-                          separatorBuilder: (BuildContext context, int index) => const Divider(height: 1),
+                          separatorBuilder: (BuildContext context, int index) =>
+                              const Divider(height: 1),
                           itemBuilder: (BuildContext context, int index) {
                             final Staff staff = state.staffList[index];
                             return ListTile(
                               contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 8),
+                                horizontal: 16,
+                                vertical: 8,
+                              ),
                               leading: CircleAvatar(
                                 backgroundColor: staff.isAdmin
                                     ? cs.primaryContainer
                                     : cs.secondaryContainer,
-                                foregroundColor:
-                                    staff.isAdmin ? cs.primary : cs.secondary,
+                                foregroundColor: staff.isAdmin
+                                    ? cs.primary
+                                    : cs.secondary,
                                 child: Text(
                                   staff.avatarInitials,
                                   style: const TextStyle(
-                                      fontWeight: FontWeight.w700, fontSize: 14),
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 14,
+                                  ),
                                 ),
                               ),
-                              title: Text(staff.name,
-                                  style:
-                                      const TextStyle(fontWeight: FontWeight.w600)),
+                              title: Text(
+                                staff.name,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                               subtitle: Text(staff.role.label),
                               trailing: staff.isAdmin
-                                  ? const Icon(Icons.lock_outline_rounded, size: 20)
+                                  ? const Icon(
+                                      Icons.lock_outline_rounded,
+                                      size: 20,
+                                    )
                                   : const Icon(Icons.chevron_right_rounded),
                               onTap: () => _handleStaffSelected(context, staff),
                             );
@@ -193,10 +215,7 @@ class _PasswordDialogState extends State<_PasswordDialog> {
           onPressed: () => Navigator.of(context).pop(false),
           child: const Text('Cancel'),
         ),
-        FilledButton(
-          onPressed: _submit,
-          child: const Text('Unlock'),
-        ),
+        FilledButton(onPressed: _submit, child: const Text('Unlock')),
       ],
     );
   }
